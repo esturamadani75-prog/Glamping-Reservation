@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     ) 
     ->withMiddleware(function (Middleware $middleware): void {
+        // di Vercel aplikasi berada di belakang proxy HTTPS
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);

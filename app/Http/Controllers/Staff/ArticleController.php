@@ -17,7 +17,7 @@ class ArticleController extends Controller
     public function index(Request $request): View
     {
         $articles = Article::with('author')
-            ->when($request->q, fn ($q, $term) => $q->where('title', 'like', "%{$term}%"))
+            ->when($request->q, fn ($q, $term) => $q->whereLike('title', "%{$term}%"))
             ->latest()
             ->paginate(10)
             ->withQueryString();

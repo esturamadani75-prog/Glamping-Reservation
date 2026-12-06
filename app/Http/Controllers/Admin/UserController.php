@@ -18,7 +18,7 @@ class UserController extends Controller
     public function index(Request $request): View
     {
         $users = User::withCount('bookings')
-            ->when($request->q, fn ($q, $term) => $q->where(fn ($w) => $w->where('name', 'like', "%{$term}%")->orWhere('email', 'like', "%{$term}%")))
+            ->when($request->q, fn ($q, $term) => $q->where(fn ($w) => $w->whereLike('name', "%{$term}%")->orWhereLike('email', "%{$term}%")))
             ->when(in_array($request->role, User::ROLES, true), fn ($q) => $q->where('role', $request->role))
             ->orderByRaw("CASE role WHEN 'admin' THEN 1 WHEN 'staff' THEN 2 ELSE 3 END")
             ->orderBy('name')

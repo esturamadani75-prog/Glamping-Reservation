@@ -18,9 +18,9 @@ class TransactionController extends Controller
     {
         $bookings = Booking::with('unit')
             ->when($request->q, function ($q, $term) {
-                $q->where(fn ($w) => $w->where('booking_code', 'like', "%{$term}%")
-                    ->orWhere('guest_name', 'like', "%{$term}%")
-                    ->orWhere('guest_email', 'like', "%{$term}%"));
+                $q->where(fn ($w) => $w->whereLike('booking_code', "%{$term}%")
+                    ->orWhereLike('guest_name', "%{$term}%")
+                    ->orWhereLike('guest_email', "%{$term}%"));
             })
             ->when(in_array($request->status, Booking::STATUSES, true), fn ($q) => $q->where('status', $request->status))
             ->when($request->unit, fn ($q, $unit) => $q->where('glamping_unit_id', $unit))

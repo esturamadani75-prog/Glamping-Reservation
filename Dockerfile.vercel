@@ -1,0 +1,25 @@
+FROM dunglas/frankenphp:1-php8.4-bookworm
+
+RUN install-php-extensions pdo_pgsql opcache zip
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app
+COPY . .
+
+RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+COPY Caddyfile /etc/caddy/Caddyfile
+
+ENV APP_NAME="Merapi Glamping Tengah Sawah" \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    APP_LOCALE=id \
+    LOG_CHANNEL=stderr \
+    DB_CONNECTION=pgsql \
+    SESSION_DRIVER=database \
+    SESSION_SECURE_COOKIE=true \
+    CACHE_STORE=database \
+    QUEUE_CONNECTION=sync
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
