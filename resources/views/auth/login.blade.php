@@ -36,20 +36,6 @@
             </label>
             <button class="btn-primary w-full">Masuk</button>
         </form>
-
-        {{-- Akun demo (memudahkan penguji / dosen) --}}
-        <div x-data class="mt-8 rounded-2xl bg-canvas p-4 text-xs">
-            <p class="mb-2 font-semibold text-slate-600">Akun demo — klik untuk mengisi otomatis:</p>
-            <div class="grid gap-2 sm:grid-cols-3">
-                @foreach ([['Admin', 'admin@demo.test', 'Admin#2026'], ['Staff', 'staff@demo.test', 'Staff#2026'], ['User', 'user@demo.test', 'User#2026']] as [$role, $mail, $pass])
-                    <button type="button" class="rounded-lg border border-slate-200 bg-white px-2 py-2 text-left hover:border-paddy"
-                            @click="document.getElementById('email').value='{{ $mail }}'; document.getElementById('password').value='{{ $pass }}'">
-                        <span class="block font-bold text-paddy">{{ $role }}</span>
-                        <span class="block truncate text-slate-500">{{ $mail }}</span>
-                    </button>
-                @endforeach
-            </div>
-        </div>
     </div>
 </div>
 </div>

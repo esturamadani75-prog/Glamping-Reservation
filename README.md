@@ -29,7 +29,7 @@ Aplikasi web untuk pengelolaan reservasi dan ketersediaan unit glamping berbasis
 3. **Setup Database**
    Project ini default menggunakan SQLite biar praktis. Tinggal buat file kosong `database.sqlite` di dalam folder `database/`:
    ```bash
-   touch database/database.sqlite
+   touch database/database.sqlite  #windows New-Item database/database.sqlite -ItemType File
    ```
    *(Kalau mau pakai MySQL, buat database `merapi_glamping` lalu sesuaikan `DB_CONNECTION` dan konfigurasi database di file `.env`)*.
 
