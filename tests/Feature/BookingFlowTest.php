@@ -144,7 +144,7 @@ class BookingFlowTest extends TestCase
             'guest_phone' => '081234567890',
         ])->assertSessionHasErrors(['check_out_date']);
     }
-
+    
     public function test_cek_booking_dengan_kode_dan_email_valid_membuka_akses_detail_booking(): void
     {
         $unit = $this->createUnit();
