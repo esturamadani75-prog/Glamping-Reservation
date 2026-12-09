@@ -11,7 +11,7 @@
     @forelse ($units as $unit)
         <div class="card flex flex-col overflow-hidden {{ $unit->is_active ? '' : 'opacity-60' }}">
             <div class="relative h-32 bg-gradient-to-br {{ $unit->themeGradient() }}">
-                @if ($unit->image_url)<img src="{{ $unit->image_url }}" alt="" class="h-full w-full object-cover">@else<x-landscape :variant="['day', 'dusk', 'night'][$loop->index % 3]" />@endif
+                <x-unit-photo :unit="$unit" />
                 <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold">{{ $unit->category }}</span>
                 @unless ($unit->is_active)<span class="absolute right-3 top-3 rounded-full bg-merapi px-2.5 py-0.5 text-xs font-semibold text-white">Nonaktif</span>@endunless
             </div>

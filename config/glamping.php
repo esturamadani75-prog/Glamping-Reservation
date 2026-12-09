@@ -9,7 +9,7 @@ return [
 
     // Kontak dummy untuk keperluan tugas — ganti dengan kontak resmi bila ada
     'phone' => env('GLAMPING_PHONE', '+62 812-0000-8686'),
-    'email' => env('GLAMPING_EMAIL', 'reserve@merapiglamping.test'),
+    'email' => env('GLAMPING_EMAIL', 'pesan@merapiglamping.test'),
 
     'maps_query' => 'Merapi Glamping Tengah Sawah, Argomulyo, Cangkringan, Sleman',
 

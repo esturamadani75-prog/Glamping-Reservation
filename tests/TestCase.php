@@ -6,69 +6,64 @@ use App\Models\Booking;
 use App\Models\Cancellation;
 use App\Models\GlampingUnit;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 abstract class TestCase extends BaseTestCase
 {
-    protected function setUp(): void
-    {
-        parent::setUp();
-        $this->withoutVite();
-    }
-
     protected function createUnit(array $overrides = []): GlampingUnit
     {
-        $name = $overrides['name'] ?? 'Tenda Merapi '.Str::random(4);
-
-        return GlampingUnit::create(array_merge([
-            'name' => $name,
-            'slug' => Str::slug($name).'-'.Str::lower(Str::random(4)),
-            'category' => 'Deluxe',
-            'capacity' => '2-4 Dewasa',
+        return GlampingUnit::create(array_replace([
+            'name' => 'Unit Pengujian',
+            'slug' => 'unit-test-'.Str::lower(Str::random(12)),
+            'category' => 'Standard',
+            'capacity' => '2 Dewasa',
             'stock_total' => 5,
             'price_per_night' => 500000,
-            'facilities' => ['WiFi', 'Air Panas', 'Sarapan'],
-            'description' => 'Unit glamping dengan pemandangan sawah dan Gunung Merapi.',
+            'facilities' => ['AC', 'WiFi'],
+            'description' => 'Unit untuk pengujian otomatis.',
             'is_active' => true,
         ], $overrides));
     }
 
     protected function createBooking(GlampingUnit $unit, array $overrides = []): Booking
     {
-        $checkIn = $overrides['check_in_date'] ?? today()->addDays(5)->toDateString();
-        $checkOut = $overrides['check_out_date'] ?? today()->addDays(7)->toDateString();
-        $qty = $overrides['unit_qty'] ?? 1;
-        $nights = (int) now()->parse($checkIn)->diffInDays(now()->parse($checkOut));
-        $roomTotal = $overrides['room_total'] ?? ($unit->price_per_night * $qty * max(1, $nights));
-        $hasInsurance = $overrides['has_insurance'] ?? false;
-        $insuranceFee = $overrides['insurance_fee'] ?? ($hasInsurance ? Booking::INSURANCE_FEE : 0);
-
-        return Booking::create(array_merge([
+        $data = array_replace([
             'booking_code' => Booking::generateCode(),
             'user_id' => null,
             'glamping_unit_id' => $unit->id,
-            'guest_name' => 'Budi Santoso',
-            'guest_email' => 'budi@example.com',
+            'guest_name' => 'Tamu Pengujian',
+            'guest_email' => 'tamu-test@example.com',
             'guest_phone' => '081234567890',
-            'check_in_date' => $checkIn,
-            'check_out_date' => $checkOut,
-            'unit_qty' => $qty,
-            'room_total' => $roomTotal,
-            'has_insurance' => $hasInsurance,
-            'insurance_fee' => $insuranceFee,
-            'total_price' => $roomTotal + $insuranceFee,
+            'check_in_date' => today()->addDays(5)->toDateString(),
+            'check_out_date' => today()->addDays(7)->toDateString(),
+            'unit_qty' => 1,
+            'has_insurance' => false,
             'status' => 'confirmed',
-            'paid_at' => now(),
-        ], $overrides));
+        ], $overrides);
+
+        $nights = (int) Carbon::parse($data['check_in_date'])->diffInDays(Carbon::parse($data['check_out_date']));
+        $data['room_total'] = $overrides['room_total'] ?? ($nights * $data['unit_qty'] * $unit->price_per_night);
+        $data['insurance_fee'] = $overrides['insurance_fee'] ?? ($data['has_insurance'] ? Booking::INSURANCE_FEE : 0);
+        $data['total_price'] = $overrides['total_price'] ?? ($data['room_total'] + $data['insurance_fee']);
+        if (!array_key_exists('paid_at', $data)) {
+            $data['paid_at'] = $data['status'] === 'pending' ? null : now();
+        }
+
+        return Booking::create($data);
     }
 
     protected function createCancellation(Booking $booking, array $overrides = []): Cancellation
     {
-        return Cancellation::create(array_merge([
+        $percentage = !$booking->paid_at || !$booking->has_insurance ? 0 :
+            (today()->diffInDays($booking->check_in_date, false) > 3 ? 100 : 50);
+        $percentage = $overrides['refund_percentage'] ?? $percentage;
+
+        return Cancellation::create(array_replace([
             'booking_id' => $booking->id,
-            'reason' => 'Ada agenda keluarga mendadak yang tidak bisa ditinggalkan.',
-            'refund_percentage' => 100,
-            'refund_amount' => $booking->room_total,
+            'reason' => 'Perubahan jadwal perjalanan untuk pengujian.',
+            'refund_percentage' => $percentage,
+            'refund_amount' => (int) round($booking->room_total * $percentage / 100),
             'status' => 'pending',
         ], $overrides));
     }

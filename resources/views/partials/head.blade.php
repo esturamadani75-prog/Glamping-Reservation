@@ -4,7 +4,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@hasSection('title')@yield('title') · @endif Merapi Glamping Tengah Sawah</title>
 <meta name="description" content="Bangun Pagi Disapa Merapi, Malam Tidur di Tengah Sawah — reservasi glamping di Cangkringan, Sleman.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 26 L13 8 L18 15 L21 11 L30 26 Z' fill='%232D6A4F'/><circle cx='24' cy='7' r='3' fill='%23D97706'/></svg>">
+<link rel="icon" type="image/svg+xml" href="{{ asset('images/brand-mark.svg') }}">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,10 +16,10 @@
         theme: {
             extend: {
                 colors: {
-                    paddy:   { DEFAULT: '#2D6A4F', 50: '#EEF6F1', 100: '#D5EADF', 200: '#A9D3BD', 500: '#40916C', 600: '#2D6A4F', 700: '#24563F', 800: '#1B4332', 900: '#133024' },
-                    harvest: { DEFAULT: '#D97706', 50: '#FFF8EB', 100: '#FDEBC8', 200: '#FAD38A', 500: '#F59E0B', 600: '#D97706', 700: '#B45309' },
-                    canvas:  { DEFAULT: '#FAF9F5', dark: '#F1EFE7' },
-                    merapi:  { DEFAULT: '#1E293B', light: '#334155' },
+                    paddy:   { DEFAULT: '#28604B', 50: '#EEF6F1', 100: '#D5EADF', 200: '#A9D3BD', 500: '#40916C', 600: '#28604B', 700: '#24563F', 800: '#173D32', 900: '#133024' },
+                    harvest: { DEFAULT: '#9B5728', 50: '#FFF8EB', 100: '#FDEBC8', 200: '#F2D6A5', 500: '#F59E0B', 600: '#9B5728', 700: '#80441E' },
+                    canvas:  { DEFAULT: '#F8F6F0', dark: '#EEE9DE' },
+                    merapi:  { DEFAULT: '#173D32', light: '#34564A' },
                 },
                 fontFamily: {
                     sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
@@ -50,3 +50,5 @@
     }
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+
+<link rel="stylesheet" href="{{ asset('css/resort.css') }}">

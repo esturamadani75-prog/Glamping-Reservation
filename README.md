@@ -29,7 +29,7 @@ Aplikasi web untuk pengelolaan reservasi dan ketersediaan unit glamping berbasis
 3. **Setup Database**
    Project ini default menggunakan SQLite biar praktis. Tinggal buat file kosong `database.sqlite` di dalam folder `database/`:
    ```bash
-   touch database/database.sqlite  #windows New-Item database/database.sqlite -ItemType File
+   touch database/database.sqlite   #windows New-Item database/database.sqlite -ItemType File
    ```
    *(Kalau mau pakai MySQL, buat database `merapi_glamping` lalu sesuaikan `DB_CONNECTION` dan konfigurasi database di file `.env`)*.
 
@@ -70,3 +70,5 @@ Untuk tes fitur **Cek Booking** (masukkan kode di bawah beserta email `user@demo
 ## Catatan
 - Fitur pembayaran masih berupa simulasi (sandbox), belum terhubung ke payment gateway asli.
 - Data kontak bisnis di `config/glamping.php` masih menggunakan data dummy.
+## Upgrade UI premium
+Tema forest green / warm ivory, logo dan favicon baru, hero, kartu unit, form pencarian, navigasi, komponen formulir, panel dan aksesibilitas. Foto unit dapat ditambahkan melalui panel staff atau file lokal sesuai `public/images/merapi/SOURCES.md`. Tidak perlu migrasi tambahan untuk upgrade tampilan. PHP lint dilakukan; pengujian Laravel/browser memerlukan instalasi dependency dan koneksi CDN.
